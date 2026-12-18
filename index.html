@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dude 'N Dad Games — Free, Ad-Free, Offline Android Games</title>
+    <meta name="description" content="We make Free, Ad Free, Offline Android games and apps. Play 'The Adventures of Jimothy' and more on the Google Play Store.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy: #0B2545;
+            --navy-light: #16365C;
+            --navy-subtle: rgba(11, 37, 69, 0.05);
+            --white: #FFFFFF;
+            --gray-light: #F8FAFC;
+            --gray-text: #64748B;
+            --border: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--white);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+
+        /* Top Navigation */
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--navy);
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-tagline {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--navy);
+            opacity: 0.8;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: opacity 0.2s ease;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        /* Banner Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .banner-container {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 480px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--navy);
+            box-shadow: 0 10px 30px rgba(11, 37, 69, 0.06);
+            background-color: var(--white);
+        }
+
+        .banner-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Mission / Values Bar */
+        .values-section {
+            max-width: 1200px;
+            margin: 2rem auto 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .value-card {
+            background-color: var(--gray-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            text-align: center;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--navy);
+        }
+
+        .value-icon {
+            font-size: 1.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .value-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .value-desc {
+            font-size: 0.9rem;
+            color: var(--gray-text);
+        }
+
+        /* Games Section */
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 5rem 2rem;
+        }
+
+        .section-header {
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .section-heading {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Game Card */
+        .game-card {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: var(--white);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.25s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--navy);
+            box-shadow: 0 12px 24px rgba(11, 37, 69, 0.08);
+        }
+
+        /* Placeholder or promotional art area for game */
+        .game-art {
+            aspect-ratio: 16 / 9;
+            background-color: var(--navy-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-art-placeholder {
+            font-weight: 700;
+            font-size: 1.1rem;
+            opacity: 0.7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .game-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: var(--navy);
+            color: var(--white);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.35rem 0.75rem;
+            border-radius: 99px;
+            letter-spacing: 0.05em;
+        }
+
+        .game-content {
+            padding: 1.75rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .game-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            background-color: var(--navy-subtle);
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .game-description {
+            font-size: 0.95rem;
+            color: var(--gray-text);
+            margin-bottom: 1.75rem;
+            flex-grow: 1;
+        }
+
+        .game-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--navy);
+            color: var(--white);
+            border: 1px solid var(--navy);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--navy-light);
+            border-color: var(--navy-light);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--navy);
+            border: 1px solid var(--navy);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--navy-subtle);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            background-color: var(--gray-light);
+            font-size: 0.9rem;
+            color: var(--gray-text);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-logo {
+            width: 32px;
+            height: 32px;
+        }
+
+        .footer-text {
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        @media (max-width: 768px) {
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <img src="logo.png" alt="Dude 'N Dad Games Logo" class="brand-logo">
+                <div class="brand-text">
+                    <span class="brand-title">dude 'n dad</span>
+                    <span class="brand-tagline">GAMES</span>
+                </div>
+            </a>
+            <nav>
+                <a href="#games">Our Games</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Banner Area -->
+    <section class="hero">
+        <div class="banner-container">
+            <img src="banner.jpg" alt="Dude 'N Dad Games Banner" class="banner-img">
+        </div>
+    </section>
+
+    <!-- Core Philosophy / Features Section -->
+    <section class="values-section">
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">🎁</div>
+                <h3 class="value-title">100% Free</h3>
+                <p class="value-desc">No hidden paywalls, no microtransactions, and no upfront costs. Pure fun from download to finish.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🚫</div>
+                <h3 class="value-title">Ad Free</h3>
+                <p class="value-desc">Zero intrusive popups, banner ads, or video breaks. Enjoy uninterrupted gameplay exactly as intended.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">✈️</div>
+                <h3 class="value-title">Full Offline Play</h3>
+                <p class="value-desc">No internet connection required. Play anywhere, anytime—on planes, road trips, or in remote spots.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <main class="section-container" id="games">
+        <div class="section-header">
+            <h2 class="section-heading">Our Games</h2>
+        </div>
+
+        <div class="games-grid">
+            <!-- Game 1: The Adventures of Jimothy -->
+            <article class="game-card">
+                <div class="game-art">
+                    <span class="game-badge">Available Now</span>
+                    <div class="game-art-placeholder">
+                        <span style="font-size: 2.5rem;">🎮</span>
+                        <span>The Adventures of Jimothy</span>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <h3 class="game-title">The Adventures of Jimothy</h3>
+                    <div class="game-tags">
+                        <span class="tag">Android</span>
+                        <span class="tag">Offline</span>
+                        <span class="tag">Ad-Free</span>
+                    </div>
+                    <p class="game-description">
+                        Embark on a quirky, action-packed journey with Jimothy in this offline mobile adventure! Built purely for gaming pleasure with no advertisements, no paywalls, and complete offline compatibility.
+                    </p>
+                    <div class="game-actions">
+                        <!-- Update Play Store URL when published -->
+                        <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            <span>Get on Play Store</span>
+                        </a>
+                        <a href="https://terdly.github.io/the_adventures_of_jimothy_support/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                            <span>Support Page</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Future Game Slot (Placeholder) -->
+            <article class="game-card" style="opacity: 0.75; border-style: dashed;">
+                <div class="game-art" style="background-color: #f1f5f9;">
+                    <span class="game-badge" style="background-color: var(--gray-text);">Coming Soon</span>
+                    <div class="game-art-placeholder" style="color: var(--gray-text);">
+                        <span style="font-size: 2.5rem;">🏗️</span>
+                        <span>New Adventure Cooking...</span>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <h3 class="game-title" style="color: var(--gray-text);">Next Project</h3>
+                    <div class="game-tags">
+                        <span class="tag" style="background-color: #e2e8f0; color: var(--gray-text);">Offline</span>
+                        <span class="tag" style="background-color: #e2e8f0; color: var(--gray-text);">Ad-Free</span>
+                    </div>
+                    <p class="game-description">
+                        Another free, offline, ad-free mobile experience is currently in development by the Dude 'N Dad team. Stay tuned!
+                    </p>
+                    <div class="game-actions">
+                        <button class="btn btn-secondary" disabled style="cursor: not-allowed; width: 100%; grid-column: span 2;">
+                            Coming Soon to Android
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="logo.png" alt="Dude 'N Dad Games Logo" class="footer-logo">
+                <span class="footer-text">Dude 'N Dad Games</span>
+            </div>
+            <div>
+                &copy; 2026 Dude 'N Dad Games. Free • Ad Free • Offline Android Games & Apps.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
